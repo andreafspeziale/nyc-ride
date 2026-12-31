@@ -1,0 +1,79 @@
+{
+  "git": {
+    "requireBranch": "main",
+    "requireCommits": true,
+    "requireCommitsFail": false,
+    "commit": false,
+    "push": false,
+    "tagName": "v${version}",
+    "tagExclude": "*-*"
+  },
+  "github": {
+    "release": true,
+    "assets": ["dist/nyc-ride-v${version}.zip"]
+  },
+  "npm": false,
+  "hooks": {
+    "before:github:release": "git push origin refs/tags/${tagName}"
+  },
+  "plugins": {
+    "@release-it/conventional-changelog": {
+      "preset": {
+        "name": "conventionalcommits",
+        "types": [
+          {
+            "type": "feat",
+            "section": "Features"
+          },
+          {
+            "type": "fix",
+            "section": "Bug Fixes"
+          },
+          {
+            "type": "perf",
+            "section": "Performance Improvements"
+          },
+          {
+            "type": "revert",
+            "section": "Reverts"
+          },
+          {
+            "type": "chore",
+            "section": "Miscellaneous",
+            "effect": "changelog"
+          },
+          {
+            "type": "docs",
+            "section": "Miscellaneous",
+            "effect": "changelog"
+          },
+          {
+            "type": "style",
+            "section": "Miscellaneous",
+            "effect": "changelog"
+          },
+          {
+            "type": "refactor",
+            "section": "Miscellaneous",
+            "effect": "changelog"
+          },
+          {
+            "type": "test",
+            "section": "Miscellaneous",
+            "effect": "changelog"
+          },
+          {
+            "type": "build",
+            "section": "Miscellaneous",
+            "effect": "changelog"
+          },
+          {
+            "type": "ci",
+            "section": "Miscellaneous",
+            "effect": "changelog"
+          }
+        ]
+      }
+    }
+  }
+}
