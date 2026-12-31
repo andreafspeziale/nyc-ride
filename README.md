@@ -10,6 +10,7 @@
     Track your rides, discover new streets, and follow directions on the game’s minimap.
   </p>
   <p>
+    <a href="https://github.com/andreafspeziale/nyc-ride/releases/latest"><img src="https://img.shields.io/github/v/release/andreafspeziale/nyc-ride?label=stable" alt="Latest stable release" /></a>
     <a href="https://github.com/andreafspeziale/nyc-ride/actions/workflows/test.yml?query=branch%3Adevelop"><img src="https://img.shields.io/github/actions/workflow/status/andreafspeziale/nyc-ride/test.yml?branch=develop&amp;label=CI" alt="CI on develop" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/github/license/andreafspeziale/nyc-ride" alt="License" /></a>
   </p>
@@ -17,19 +18,26 @@
 
 ## Installation
 
-Build the ZIP from source with the [Bun](https://bun.com/) version in [package.json](package.json). From the project root, run:
+1. Download and extract `nyc-ride-v*.zip` from **Assets** on the [latest release](https://github.com/andreafspeziale/nyc-ride/releases/latest). The **Source code** archives are not installable.
+2. Open `chrome://extensions`, turn on **Developer mode**, and click **Load unpacked**.
+3. Select the extracted folder containing `manifest.json`. Pin NYC Ride from Chrome’s **Extensions** menu to keep the wheel icon visible.
+
+> [!TIP]
+> To update, replace the files in the **same folder**, click **Reload** on the extension card, then reload your game tabs. A different folder can give the extension a new ID, so your saved progress may not appear.
+
+<details>
+<summary>Build the ZIP from source</summary>
+
+Use the [Bun](https://bun.com/) version in [package.json](package.json). From the project root, run:
 
 ```sh
 bun install --frozen-lockfile
 bun run build
 ```
 
-1. Extract `nyc-ride-v*.zip` from `dist/`. You don’t need Bun to install a built ZIP.
-2. Open `chrome://extensions`, turn on **Developer mode**, and click **Load unpacked**.
-3. Select the extracted folder containing `manifest.json`. Pin NYC Ride from Chrome’s **Extensions** menu to keep the wheel icon visible.
+Extract the ZIP from `dist/` and follow the installation steps above. You don’t need Bun to install a built ZIP.
 
-> [!TIP]
-> To update, replace the files in the **same folder**, click **Reload** on the extension card, then reload your game tabs. A different folder can give the extension a new ID, so your saved progress may not appear.
+</details>
 
 ## How to use?
 

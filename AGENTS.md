@@ -16,6 +16,12 @@ NYC Ride adds tracking and directions to Bike Around NYC. Start with the [README
 - Keep the game page, [isolated bridge](src/badge-bridge.ts), [service worker](src/background.ts), and options page separate. Validate messages at each boundary. Restrict game requests to the top frame on the [declared sites](extension/manifest.json). Never expose saved coverage to the page or log prompts and address queries.
 - [Exploration](src/exploration/) counts overlapping spans once. Interrupt sampling across jumps and pauses. Preserve the single writer, per-origin and per-map isolation, and non-destructive merging of older saves and concurrent tabs.
 
+## Releases
+
+- Squash feature PRs into `develop` with a Conventional Commit title. Use a **merge commit** for `develop` → `main` so [release-it](.release-it.json) sees each change.
+- Set the same stable version in [package.json](package.json) and the [manifest](extension/manifest.json) before merging to `main`. The [version check](test/release.test.ts) uses all changes since the previous stable tag. Notes-only changes keep the version unchanged.
+- The [workflow](.github/workflows/test.yml) tags the tested commit and publishes its ZIP. Never move a published tag or rebuild the asset for upload.
+
 ## Verification
 
 - Use the [pinned Bun version](package.json) and write code, scripts, and tests in TypeScript. Use `bun:test` for tests. Files in `extension/*.js` are build output; do not edit them. Run `bun run check` and `bun test`. Keep domain tests beside the code and cross-context and packaging tests in [test/](test/).
