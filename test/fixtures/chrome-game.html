@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NYC Ride smoke fixture</title>
+<style>
+  #ui { position: fixed; inset: 0; --edge: 20px; pointer-events: none; }
+  .here { position: absolute; bottom: 20px; left: 20px; isolation: isolate; display: flex; align-items: center; gap: 12px; }
+  .pace { position: absolute; bottom: var(--edge); right: var(--edge); height: 40px; }
+  .fw-words { position: absolute; inset: auto 25% max(5%, 18px); text-align: center; }
+  .dial, .disc { width: 124px; height: 124px; position: relative; }
+  .disc { overflow: hidden; }
+  .disc canvas { position: absolute; inset: 0; }
+</style>
+<div class="here" id="loading"><button class="dial" type="button"><div class="disc"><canvas></canvas></div></button><div class="line">Loading minimap</div></div>
+<div id="ui">
+  <div class="here on">
+    <button class="dial" type="button" aria-label="Open the city map"><div class="disc"><canvas width="124" height="124"></canvas></div></button>
+    <div class="line"><b>Bedford Street</b><br><span>West Village</span></div>
+  </div>
+  <div class="pace">0 mph</div>
+  <div class="fw-words">A native game subtitle stays visible.</div>
+</div>
+<script>
+  const ui = document.querySelector('#ui');
+  const canvas = ui.querySelector('canvas');
+  canvas.style.transform = 'translate(0px, 0px)';
+  canvas.getContext('2d').setTransform(0.8, 0, 0, 0.8, 440, 855.2);
+
+  const street = { index: 0, from: 0, to: 1, length: 120, width: 10, bikes: true,
+    lanesForward: 1, lanesBack: 0, name: 'Bedford Street', points: [-520, 0, -994, -400, 0, -994] };
+  const heading = Math.PI / 2;
+  const graph = {
+    edges: [street], nodes: [{ edges: [0] }, { edges: [0] }],
+    nearest(x, z, radius, hit, predicate) {
+      const s = Math.min(120, Math.max(0, x + 520));
+      const distance = Math.hypot(x - (s - 520), z + 994);
+      if (!predicate(street) || distance > radius) return false;
+      Object.assign(hit, { edge: 0, s, distance, y: 0 });
+      return true;
+    },
+    within(x, z, radius, ids) { ids[0] = 0; return 1; },
+    at(edge, s, offset, hit) { Object.assign(hit, { x: s - 520, z: -994, yaw: heading }); },
+  };
+  const start = Number(new URLSearchParams(location.search).get('start'));
+  const rider = { at: { x: start - 520, y: 0, z: -994 }, state: 'riding', yaw: heading, speed: 2 };
+  const oldKey = 'nyc-ride:coverage:v1:test-map';
+  if (localStorage.getItem(oldKey) === null) localStorage.setItem(oldKey, '{"0":[[90,110]]}');
+  window.__fwFiles = { 'world/city-123.bin': ['', 'test-map'] };
+  window.__fw = { ready: true, ctx: { ui, rider, world: { graph }, clock: {}, bus: { on() {} } } };
+  window.moveFixtureBike = () => { rider.at.x += 1; };
+  window.turnFixtureBike = degrees => { rider.yaw += degrees * Math.PI / 180; };
+</script>
+</html>

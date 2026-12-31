@@ -1,0 +1,130 @@
+.disc canvas.nyc-ride-route { pointer-events: none; }
+
+.nyc-ride-stats {
+  display: block;
+  margin-top: 5px;
+  color: #b9e9d8;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.nyc-ride-agent {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--nyc-ride-control-height);
+  padding: 0;
+  border: 1px solid #ffffff70;
+  border-radius: 6px;
+  background: #202832ee;
+  color: #c8cdd4;
+}
+
+.nyc-ride-agent svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nyc-ride-agent[aria-pressed='true'] {
+  border-color: currentColor;
+  background: #174839;
+  color: #b9ffe5;
+  box-shadow: 0 0 7px #7befba55;
+}
+
+.nyc-ride-nav {
+  --nyc-ride-control-gap: 6px;
+  --nyc-ride-control-height: 28px;
+  margin-top: 6px;
+  max-width: min(330px, calc(100vw - 170px));
+  color: white;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.nyc-ride-nav-actions {
+  --nyc-ride-edge: var(--edge, 20px);
+  position: fixed;
+  top: var(--nyc-ride-edge);
+  left: var(--nyc-ride-edge);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--nyc-ride-control-gap);
+  max-width: calc(100vw - 2 * var(--nyc-ride-edge));
+  pointer-events: auto;
+}
+
+.nyc-ride-nav-actions:has(> form:not([hidden])) { width: 330px; }
+
+.nyc-ride-nav form {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+  overflow-x: clip;
+  gap: var(--nyc-ride-control-gap);
+}
+
+.nyc-ride-nav [hidden],
+.nyc-ride-nav p:empty,
+.nyc-ride-instruction:empty { display: none; }
+
+.nyc-ride-nav :is(button, input) {
+  box-sizing: border-box;
+  height: var(--nyc-ride-control-height);
+}
+
+.nyc-ride-nav button:not(.nyc-ride-agent),
+.nyc-ride-nav input {
+  font: inherit;
+  border: 1px solid #ffffff70;
+  border-radius: 5px;
+  background: #202832ee;
+  color: white;
+  padding: 4px 7px;
+}
+
+.nyc-ride-nav button { cursor: pointer; }
+.nyc-ride-nav input { flex: 1 1 9em; min-width: 0; max-width: 100%; }
+.nyc-ride-nav input::placeholder { color: #c8cdd4; }
+.nyc-ride-nav input:focus { outline: none; border-color: #ffffffb3; }
+.nyc-ride-nav button:focus-visible { outline: 1px solid #ffffffb3; outline-offset: 2px; }
+.nyc-ride-instruction { display: block; margin-top: 4px; color: #ffdf99; }
+.nyc-ride-nav .nyc-ride-destination { margin: 2px 0 5px; }
+
+#ui .here:has(> .line > .nyc-ride-nav) > .dial { align-self: flex-end; }
+
+#ui .here:has(.nyc-ride-suggestions:not([hidden])) { z-index: 1; }
+
+.nyc-ride-nav-actions > .nyc-ride-instruction,
+.nyc-ride-suggestions {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--nyc-ride-control-gap));
+  margin: 0;
+  border: 1px solid #ffffff70;
+  border-radius: 5px;
+  background: #202832fa;
+}
+
+.nyc-ride-nav-actions > .nyc-ride-instruction { padding: 6px 9px; }
+
+.nyc-ride-suggestions {
+  max-height: 160px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #92a2b8 #202832;
+  padding: 3px;
+  list-style: none;
+}
+
+.nyc-ride-suggestions li { padding: 4px 7px; cursor: pointer; border-radius: 3px; }
+.nyc-ride-suggestions li:hover,
+.nyc-ride-suggestions li[aria-selected='true'] { background: #515e70; }

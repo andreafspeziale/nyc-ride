@@ -1,0 +1,31 @@
+name: Test
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - run: bun install --frozen-lockfile
+        env:
+          HUSKY: '0'
+      - run: bun run check
+      - run: bun test
+      - name: Build and smoke-test the ZIP
+        env:
+          CHROME_BIN: '/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'
+        run: |
+          zip=$(bun run build)
+          bun run smoke "$zip"
+          TEST_WEBMCP=1 bun run smoke "$zip"

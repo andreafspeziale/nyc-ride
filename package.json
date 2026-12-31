@@ -1,0 +1,43 @@
+{
+  "name": "nyc-ride",
+  "version": "1.0.0-rc.0",
+  "private": true,
+  "description": "A Chrome extension for tracking rides, exploring streets, and navigating in Bike Around NYC, with experimental WebMCP controls.",
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "typescript",
+    "bun",
+    "new-york-city",
+    "cycling",
+    "navigation",
+    "nyc-open-data",
+    "webmcp",
+    "ai-agents",
+    "vibe-coding"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andreafspeziale/nyc-ride.git"
+  },
+  "author": "Andrea Francesco Speziale",
+  "license": "MIT",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "build:addresses": "bun scripts/build-addresses.ts",
+    "check": "bun check --no-script && bun lint --max-warnings=0 '**/*.ts' && bun fmt --check '**/*.ts' package.json tsconfig.json .commitlintrc.json",
+    "smoke": "bun ./test/smoke-chrome.ts",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "20.4.3",
+    "@commitlint/config-conventional": "20.4.3",
+    "@types/bun": "1.5.0",
+    "@types/chrome": "0.3.10",
+    "husky": "9.1.7"
+  }
+}

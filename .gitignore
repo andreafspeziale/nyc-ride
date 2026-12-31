@@ -1,0 +1,7 @@
+/dist/
+/extension/*.js
+/assets/**/*.mov
+/assets/**/*.mp4
+/.nyc-ride-runtime-*/
+/node_modules/
+.DS_Store

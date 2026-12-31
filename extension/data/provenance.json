@@ -1,0 +1,12 @@
+{
+  "source": "NYC Open Data — AddressPoint",
+  "sourceUrl": "https://data.cityofnewyork.us/City-Government/AddressPoint/uf93-f8nk",
+  "queryUrl": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/AddressPoint_view/FeatureServer/0/query",
+  "generatedOn": "2026-12-23",
+  "borough": "Manhattan",
+  "counts": {
+    "streets": 872,
+    "addresses": 62882,
+    "points": 62885
+  }
+}

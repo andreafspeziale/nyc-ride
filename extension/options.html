@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYC Ride options</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; padding: 24px; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 32rem; margin-inline: auto; }
+    h1 { margin: 0 0 16px; font-size: 20px; }
+    label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    input { margin: 0; }
+    p { margin: 8px 0 0; }
+    [role="status"] { min-height: 1.5em; }
+  </style>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>NYC Ride options</h1>
+    <label><input id="debug-logging" type="checkbox" aria-describedby="debug-description" disabled> Debug logging</label>
+    <p id="debug-description">Log agent tool calls to the game tab’s developer console. Changes apply when you return to the game tab.</p>
+    <p role="status"></p>
+  </main>
+</body>
+</html>
