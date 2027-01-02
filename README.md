@@ -41,7 +41,7 @@ Extract the ZIP from `dist/` and follow the installation steps above. You don’
 
 ## How to use?
 
-https://github.com/user-attachments/assets/81103e9d-ccae-476d-9842-d0921c203f69
+https://github.com/user-attachments/assets/c3163a39-c82b-419f-9b92-20e3d730e56a
 
 1. Open [Bike Around NYC](https://bikenyc.netlify.app/), get on the bike, and click the wheel icon. The **ON** badge appears when NYC Ride connects to the minimap. Click again to pause tracking and hide the overlay. Reloading the game turns NYC Ride off.
 2. Ride a block, then ride it again. **Ridden** counts the distance both times and resets when you reload the game. **Explored** counts each stretch of street once, even across rides.
