@@ -7,7 +7,8 @@
   <h1>NYC Ride</h1>
   <p>
     A Chrome extension for <a href="https://bikenyc.netlify.app/">Bike Around NYC</a>.<br>
-    Track your rides, discover new streets, and follow directions on the game’s minimap.
+    Track your rides, discover new streets, and follow directions on the game’s minimap.<br>
+    How I built it: <a href="https://spznrf.dev/blog/the-one-where-deepseek-rides-a-bike"><i>The One Where DeepSeek Rides a Bike</i></a>.
   </p>
   <p>
     <a href="https://github.com/andreafspeziale/nyc-ride/releases/latest"><img src="https://img.shields.io/github/v/release/andreafspeziale/nyc-ride?label=stable" alt="Latest stable release" /></a>
